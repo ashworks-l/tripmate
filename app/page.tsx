@@ -1,4 +1,6 @@
 ﻿import Link from "next/link";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 
 const destinations = [
   {
@@ -46,41 +48,7 @@ const features = [
 export default function Home() {
   return (
     <main className="min-h-screen bg-[#faf9f6] text-[#24352e]">
-      <header className="sticky top-0 z-50 border-b border-[#e9e8e2] bg-[#faf9f6]/95 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
-          <Link href="/" className="text-2xl font-bold tracking-tight">
-            trip<span className="text-[#7b9b78]">mate.</span>
-          </Link>
-
-          <nav className="hidden items-center gap-8 text-sm font-medium text-[#65746a] md:flex">
-            <Link href="#features" className="transition hover:text-[#7b9b78]">
-              Features
-            </Link>
-            <Link href="#destinations" className="transition hover:text-[#7b9b78]">
-              Destinations
-            </Link>
-            <Link href="#about" className="transition hover:text-[#7b9b78]">
-              About
-            </Link>
-          </nav>
-
-          <div className="flex items-center gap-3">
-            <Link
-              href="/login"
-              className="hidden rounded-full px-4 py-2 text-sm font-semibold transition hover:bg-[#eeeee7] sm:block"
-            >
-              Log in
-            </Link>
-            <Link
-              href="/register"
-              className="rounded-full bg-[#526e57] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#3f5944]"
-            >
-              Get started
-            </Link>
-          </div>
-        </div>
-      </header>
-
+     <Header />
       <section className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 md:grid-cols-2 md:py-28">
         <div>
           <span className="mb-6 inline-flex items-center gap-2 rounded-full bg-[#e9eee5] px-4 py-2 text-sm font-medium text-[#526e57]">
@@ -251,14 +219,7 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="border-t border-[#e9e8e2] bg-white px-6 py-8">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left">
-          <p className="text-xl font-bold">
-            trip<span className="text-[#7b9b78]">mate.</span>
-          </p>
-          <p className="text-sm text-[#89938b]">Making every journey easier. © 2026 TripMate.</p>
-        </div>
-      </footer>
+     <Footer />
     </main>
   );
 }
