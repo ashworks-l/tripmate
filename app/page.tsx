@@ -1,6 +1,10 @@
-﻿import Link from "next/link";
+﻿
+import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { auth } from "@/lib/auth";
+
+export const instant = false;
 
 const destinations = [
   {
@@ -35,20 +39,26 @@ const features = [
     number: "02",
     icon: "📅",
     title: "Plan your activities",
-    description: "Organize activities and keep track of everything you want to experience.",
+    description:
+      "Organize activities and keep track of everything you want to experience.",
   },
   {
     number: "03",
     icon: "🧳",
     title: "Keep everything together",
-    description: "Access your travel plans and important details whenever you need them.",
+    description:
+      "Access your travel plans and important details whenever you need them.",
   },
 ];
 
-export default function Home() {
+export default async function Home() {
+  const session = await auth();
+  const isLoggedIn = Boolean(session?.user?.id);
+
   return (
     <main className="min-h-screen bg-[#faf9f6] text-[#24352e]">
-     <Header />
+      <Header />
+
       <section className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 md:grid-cols-2 md:py-28">
         <div>
           <span className="mb-6 inline-flex items-center gap-2 rounded-full bg-[#e9eee5] px-4 py-2 text-sm font-medium text-[#526e57]">
@@ -64,17 +74,18 @@ export default function Home() {
           </h1>
 
           <p className="mt-7 max-w-lg text-lg leading-8 text-[#748078]">
-            Your trips, destinations, and activities, all in one place. Make travel planning simple
-            and focus on creating unforgettable memories.
+            Your trips, destinations, and activities, all in one place. Make
+            travel planning simple and focus on creating unforgettable memories.
           </p>
 
           <div className="mt-9 flex flex-wrap gap-4">
             <Link
-              href="/register"
+              href={isLoggedIn ? "/dashboard" : "/register"}
               className="rounded-full bg-[#526e57] px-7 py-4 font-semibold text-white shadow-sm transition hover:-translate-y-1 hover:bg-[#3f5944]"
             >
-              Start planning →
+              {isLoggedIn ? "Go to Dashboard →" : "Start planning →"}
             </Link>
+
             <Link
               href="#features"
               className="rounded-full border border-[#d9ded5] px-7 py-4 font-semibold transition hover:bg-[#eeeee7]"
@@ -95,7 +106,9 @@ export default function Home() {
                 👨
               </span>
             </div>
-            <p className="text-sm text-[#748078]">Plan your next adventure with ease.</p>
+            <p className="text-sm text-[#748078]">
+              Plan your next adventure with ease.
+            </p>
           </div>
         </div>
 
@@ -113,16 +126,21 @@ export default function Home() {
 
             <div className="flex min-h-[320px] flex-col items-center justify-center text-center">
               <span className="text-9xl drop-shadow-sm">🏝️</span>
-              <h2 className="mt-5 text-3xl font-bold text-[#344a40]">Somewhere beautiful.</h2>
+              <h2 className="mt-5 text-3xl font-bold text-[#344a40]">
+                Somewhere beautiful.
+              </h2>
               <p className="mt-3 max-w-xs text-sm leading-6 text-[#526e57]">
-                Discover new places, plan exciting activities, and make every journey yours.
+                Discover new places, plan exciting activities, and make every
+                journey yours.
               </p>
             </div>
 
             <div className="rounded-2xl bg-white/85 p-4 shadow-sm backdrop-blur">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs text-[#89938b]">YOUR TRAVEL COMPANION</p>
+                  <p className="text-xs text-[#89938b]">
+                    YOUR TRAVEL COMPANION
+                  </p>
                   <p className="mt-1 font-bold">Every trip, one place.</p>
                 </div>
                 <span className="text-3xl">🧭</span>
@@ -139,10 +157,13 @@ export default function Home() {
               <p className="text-sm font-semibold tracking-widest text-[#7b9b78] uppercase">
                 FIND YOUR INSPIRATION
               </p>
-              <h2 className="mt-3 text-3xl font-bold md:text-4xl">Where will you go next?</h2>
+              <h2 className="mt-3 text-3xl font-bold md:text-4xl">
+                Where will you go next?
+              </h2>
             </div>
             <p className="max-w-sm text-sm leading-6 text-[#89938b]">
-              Every great adventure begins with a destination and a little inspiration.
+              Every great adventure begins with a destination and a little
+              inspiration.
             </p>
           </div>
 
@@ -159,9 +180,12 @@ export default function Home() {
                     {destination.emoji}
                   </span>
                 </div>
+
                 <div className="p-6">
                   <h3 className="text-xl font-bold">{destination.name}</h3>
-                  <p className="mt-2 text-sm text-[#89938b]">{destination.detail}</p>
+                  <p className="mt-2 text-sm text-[#89938b]">
+                    {destination.detail}
+                  </p>
                 </div>
               </article>
             ))}
@@ -191,10 +215,14 @@ export default function Home() {
               >
                 <div className="flex items-center justify-between">
                   <span className="text-4xl">{feature.icon}</span>
-                  <span className="text-sm font-semibold text-[#aab5a7]">{feature.number}</span>
+                  <span className="text-sm font-semibold text-[#aab5a7]">
+                    {feature.number}
+                  </span>
                 </div>
                 <h3 className="mt-7 text-xl font-bold">{feature.title}</h3>
-                <p className="mt-3 leading-7 text-[#89938b]">{feature.description}</p>
+                <p className="mt-3 leading-7 text-[#89938b]">
+                  {feature.description}
+                </p>
               </article>
             ))}
           </div>
@@ -208,18 +236,20 @@ export default function Home() {
             Your next adventure is waiting.
           </h2>
           <p className="mx-auto mt-5 max-w-xl leading-7 text-white/80">
-            Start organizing your travel plans and turn your ideas into unforgettable experiences.
+            Start organizing your travel plans and turn your ideas into
+            unforgettable experiences.
           </p>
+
           <Link
-            href="/register"
+            href={isLoggedIn ? "/dashboard" : "/register"}
             className="mt-8 inline-flex rounded-full bg-white px-8 py-4 font-semibold text-[#526e57] transition hover:bg-[#edf1e9]"
           >
-            Plan your first trip →
+            {isLoggedIn ? "Go to Dashboard →" : "Plan your first trip →"}
           </Link>
         </div>
       </section>
 
-     <Footer />
+      <Footer />
     </main>
   );
 }

@@ -1,9 +1,20 @@
-import { defineConfig } from "prisma/config";
-import { config } from "dotenv";
+﻿import { defineConfig } from "prisma/config";
+import { config as loadEnv } from "dotenv";
 
-// Load local Vercel environment variables
-config({ path: ".env.development.local" });
-config();
+if (process.env.NODE_ENV !== "production") {
+  loadEnv({ path: ".env.development.local" });
+  loadEnv({ path: ".env" });
+}
+
+const databaseUrl =
+  process.env.DATABASE_URL_UNPOOLED ??
+  process.env.DATABASE_URL;
+
+if (!databaseUrl) {
+  throw new Error(
+    "DATABASE_URL_UNPOOLED or DATABASE_URL must be configured."
+  );
+}
 
 export default defineConfig({
   schema: "prisma/schema.prisma",
@@ -13,8 +24,6 @@ export default defineConfig({
   },
 
   datasource: {
-    url:
-      process.env["DATABASE_URL_UNPOOLED"] ??
-      process.env["DATABASE_URL"],
+    url: databaseUrl,
   },
 });
