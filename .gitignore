@@ -1,0 +1,20 @@
+
+node_modules/
+.next/
+out/
+build/
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+
+/generated/prisma
+
+.vercel
+
+# Local database and TypeScript cache
+*.db
+*.tsbuildinfo
+
+/prisma/migrations-sqlite-backup/
