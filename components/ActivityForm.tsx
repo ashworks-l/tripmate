@@ -1,6 +1,7 @@
-﻿"use client";
+﻿
+"use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 
@@ -51,15 +52,11 @@ export default function ActivityForm({
   const [location, setLocation] = useState(
     initialActivity?.location ?? ""
   );
-  const [scheduledAt, setScheduledAt] = useState("");
+  const [scheduledAt, setScheduledAt] = useState(() =>
+    formatDateForLocalInput(initialActivity?.scheduledAt ?? null)
+  );
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-
-  useEffect(() => {
-    setScheduledAt(
-      formatDateForLocalInput(initialActivity?.scheduledAt ?? null)
-    );
-  }, [initialActivity?.scheduledAt]);
 
   async function handleSubmit(
     event: React.FormEvent<HTMLFormElement>
