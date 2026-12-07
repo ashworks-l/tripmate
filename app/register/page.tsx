@@ -60,14 +60,14 @@ export default function RegisterPage() {
       <div className="w-full max-w-md">
         <div className="mb-8 text-center">
           <Link href="/" className="text-3xl font-bold tracking-tight text-[#24352e]">
-            trip<span className="text-[#7b9b78]">mate.</span>
+            trip<span className="text-[#405b45]">mate.</span>
           </Link>
 
           <h1 className="mt-8 text-3xl font-bold text-[#24352e]">
             Start your next adventure
           </h1>
 
-          <p className="mt-3 text-sm text-[#89938b]">
+          <p className="mt-3 text-sm text-[#405b45]">
             Create an account and start planning your trips.
           </p>
         </div>
@@ -156,7 +156,7 @@ export default function RegisterPage() {
             </button>
           </form>
 
-          <p className="mt-6 text-center text-sm text-[#89938b]">
+          <p className="mt-6 text-center text-sm text-[#405b45]">
             Already have an account?{" "}
             <Link href="/login" className="font-semibold text-[#526e57] hover:underline">
               Log in

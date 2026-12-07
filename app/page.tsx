@@ -1,4 +1,4 @@
-﻿
+
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -70,7 +70,7 @@ export default async function Home() {
             <br />
             Worry less.
             <br />
-            <span className="text-[#7b9b78]">Enjoy every moment.</span>
+            <span className="text-[#405b45]">Enjoy every moment.</span>
           </h1>
 
           <p className="mt-7 max-w-lg text-lg leading-8 text-[#748078]">
@@ -138,7 +138,7 @@ export default async function Home() {
             <div className="rounded-2xl bg-white/85 p-4 shadow-sm backdrop-blur">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs text-[#89938b]">
+                  <p className="text-xs text-[#405b45]">
                     YOUR TRAVEL COMPANION
                   </p>
                   <p className="mt-1 font-bold">Every trip, one place.</p>
@@ -154,14 +154,14 @@ export default async function Home() {
         <div className="mx-auto max-w-7xl">
           <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <p className="text-sm font-semibold tracking-widest text-[#7b9b78] uppercase">
+              <p className="text-sm font-semibold tracking-widest text-[#405b45] uppercase">
                 FIND YOUR INSPIRATION
               </p>
               <h2 className="mt-3 text-3xl font-bold md:text-4xl">
                 Where will you go next?
               </h2>
             </div>
-            <p className="max-w-sm text-sm leading-6 text-[#89938b]">
+            <p className="max-w-sm text-sm leading-6 text-[#405b45]">
               Every great adventure begins with a destination and a little
               inspiration.
             </p>
@@ -183,7 +183,7 @@ export default async function Home() {
 
                 <div className="p-6">
                   <h3 className="text-xl font-bold">{destination.name}</h3>
-                  <p className="mt-2 text-sm text-[#89938b]">
+                  <p className="mt-2 text-sm text-[#405b45]">
                     {destination.detail}
                   </p>
                 </div>
@@ -196,13 +196,13 @@ export default async function Home() {
       <section id="features" className="px-6 py-20 md:py-24">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto mb-14 max-w-2xl text-center">
-            <p className="text-sm font-semibold tracking-widest text-[#7b9b78] uppercase">
+            <p className="text-sm font-semibold tracking-widest text-[#405b45] uppercase">
               SIMPLE TRAVEL PLANNING
             </p>
             <h2 className="mt-4 text-3xl font-bold md:text-4xl">
               Everything you need for your next trip.
             </h2>
-            <p className="mt-4 leading-7 text-[#89938b]">
+            <p className="mt-4 leading-7 text-[#405b45]">
               Spend less time organizing and more time enjoying the journey.
             </p>
           </div>
@@ -220,7 +220,7 @@ export default async function Home() {
                   </span>
                 </div>
                 <h3 className="mt-7 text-xl font-bold">{feature.title}</h3>
-                <p className="mt-3 leading-7 text-[#89938b]">
+                <p className="mt-3 leading-7 text-[#405b45]">
                   {feature.description}
                 </p>
               </article>

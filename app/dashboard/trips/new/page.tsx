@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
 import TripForm from "@/components/TripForm";
@@ -17,7 +17,7 @@ export default async function NewTripPage() {
       <header className="border-b border-[#e9e8e2] bg-white">
         <div className="mx-auto flex max-w-4xl items-center justify-between px-6 py-5">
           <Link href="/" className="text-2xl font-bold">
-            trip<span className="text-[#7b9b78]">mate.</span>
+            trip<span className="text-[#405b45]">mate.</span>
           </Link>
 
           <Link
@@ -30,7 +30,7 @@ export default async function NewTripPage() {
       </header>
 
       <div className="mx-auto max-w-2xl px-6 py-12 md:py-16">
-        <p className="text-sm font-semibold uppercase tracking-widest text-[#7b9b78]">
+        <p className="text-sm font-semibold uppercase tracking-widest text-[#405b45]">
           Start your next adventure
         </p>
 

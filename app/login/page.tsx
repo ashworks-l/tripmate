@@ -1,4 +1,4 @@
-﻿
+
 "use client";
 
 import { FormEvent, useState } from "react";
@@ -48,14 +48,14 @@ export default function LoginPage() {
             href="/"
             className="text-3xl font-bold tracking-tight text-[#24352e]"
           >
-            trip<span className="text-[#7b9b78]">mate.</span>
+            trip<span className="text-[#405b45]">mate.</span>
           </Link>
 
           <h1 className="mt-8 text-3xl font-bold text-[#24352e]">
             Welcome back!
           </h1>
 
-          <p className="mt-3 text-sm text-[#89938b]">
+          <p className="mt-3 text-sm text-[#405b45]">
             Log in to continue planning your adventures.
           </p>
         </div>
@@ -120,7 +120,7 @@ export default function LoginPage() {
             </button>
           </form>
 
-          <p className="mt-6 text-center text-sm text-[#89938b]">
+          <p className="mt-6 text-center text-sm text-[#405b45]">
             Don&apos;t have an account?{" "}
             <Link
               href="/register"

@@ -1,4 +1,4 @@
-﻿import { Suspense } from "react";
+import { Suspense } from "react";
 import { connection } from "next/server";
 import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
@@ -59,7 +59,7 @@ async function EditTripContent({ params }: PageProps) {
         </Link>
 
         <div className="mt-8 rounded-3xl border border-[#e9e8e2] bg-white p-8 shadow-sm">
-          <p className="text-sm font-semibold uppercase tracking-widest text-[#7b9b78]">
+          <p className="text-sm font-semibold uppercase tracking-widest text-[#405b45]">
             Your adventure
           </p>
 
