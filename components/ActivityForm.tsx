@@ -122,7 +122,7 @@ export default function ActivityForm({
         return;
       }
 
-      router.push(`/dashboard/trips/${tripId}`);
+      router.replace(`/dashboard/trips/${tripId}`);
       router.refresh();
     } catch (error) {
       setError(
