@@ -51,7 +51,7 @@ export default async function DashboardPage() {
             href="/"
             className="text-2xl font-bold tracking-tight text-[#24352e]"
           >
-            trip<span className="text-[#7b9b78]">mate.</span>
+            trip<span className="text-[#405b45]">mate.</span>
           </Link>
 
           <nav className="flex flex-wrap items-center gap-4 sm:gap-6">
@@ -124,14 +124,14 @@ export default async function DashboardPage() {
         {/* Statistics */}
         <section className="mb-12 grid gap-5 sm:grid-cols-3">
           <article className="rounded-3xl border border-[#e9e8e2] bg-white p-6">
-            <p className="text-sm font-medium text-[#89938b]">
+            <p className="text-sm font-medium text-[#405b45]">
               Total trips
             </p>
             <p className="mt-3 text-4xl font-bold">{trips.length}</p>
           </article>
 
           <article className="rounded-3xl border border-[#e9e8e2] bg-white p-6">
-            <p className="text-sm font-medium text-[#89938b]">
+            <p className="text-sm font-medium text-[#405b45]">
               Upcoming trips
             </p>
             <p className="mt-3 text-4xl font-bold text-[#526e57]">
@@ -140,7 +140,7 @@ export default async function DashboardPage() {
           </article>
 
           <article className="rounded-3xl border border-[#e9e8e2] bg-white p-6">
-            <p className="text-sm font-medium text-[#89938b]">
+            <p className="text-sm font-medium text-[#405b45]">
               Completed trips
             </p>
             <p className="mt-3 text-4xl font-bold">
@@ -153,7 +153,7 @@ export default async function DashboardPage() {
         <section id="my-trips" className="scroll-mt-24">
           <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-sm font-semibold tracking-widest text-[#7b9b78] uppercase">
+              <p className="text-sm font-semibold tracking-widest text-[#405b45] uppercase">
                 YOUR ADVENTURES
               </p>
 
@@ -184,7 +184,7 @@ export default async function DashboardPage() {
                 Your adventures start here!
               </h3>
 
-              <p className="mx-auto mt-3 max-w-md leading-7 text-[#89938b]">
+              <p className="mx-auto mt-3 max-w-md leading-7 text-[#405b45]">
                 You haven&apos;t created any trips yet. Your personal travel
                 collection will appear here once you start planning.
               </p>
@@ -215,7 +215,7 @@ export default async function DashboardPage() {
                   </Link>
 
                   <div className="p-6">
-                    <span className="text-xs font-semibold tracking-wider text-[#7b9b78] uppercase">
+                    <span className="text-xs font-semibold tracking-wider text-[#405b45] uppercase">
                       {new Date(trip.endDate).getTime() < now.getTime()
                         ? "Completed"
                         : "Your adventure"}
@@ -240,7 +240,7 @@ export default async function DashboardPage() {
                     </Link>
 
                     <div className="mt-5 border-t border-[#eeeee8] pt-4">
-                      <p className="text-sm text-[#89938b]">
+                      <p className="text-sm text-[#405b45]">
                         {new Date(trip.startDate).toLocaleDateString(
                           "en-US",
                           {
@@ -281,7 +281,7 @@ export default async function DashboardPage() {
         </section>
 
         {/* Footer */}
-        <footer className="mt-16 border-t border-[#e9e8e2] pt-6 text-center text-sm text-[#89938b]">
+        <footer className="mt-16 border-t border-[#e9e8e2] pt-6 text-center text-sm text-[#405b45]">
           Your journeys, your memories. Made with ✨ by TripMate.
         </footer>
       </div>

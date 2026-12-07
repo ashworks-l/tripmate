@@ -14,22 +14,22 @@ export default async function Header() {
           href={isLoggedIn ? "/dashboard" : "/"}
           className="text-2xl font-bold tracking-tight text-[#24352e]"
         >
-          trip<span className="text-[#7b9b78]">mate.</span>
+          trip<span className="text-[#405b45]">mate.</span>
         </Link>
 
         <nav className="hidden items-center gap-8 text-sm font-medium text-[#65746a] md:flex">
-          <Link href="/#features" className="transition hover:text-[#7b9b78]">
+          <Link href="/#features" className="transition hover:text-[#405b45]">
             Features
           </Link>
 
           <Link
             href="/#destinations"
-            className="transition hover:text-[#7b9b78]"
+            className="transition hover:text-[#405b45]"
           >
             Destinations
           </Link>
 
-          <Link href="/#about" className="transition hover:text-[#7b9b78]">
+          <Link href="/#about" className="transition hover:text-[#405b45]">
             About
           </Link>
         </nav>
